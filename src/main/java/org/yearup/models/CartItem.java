@@ -20,6 +20,17 @@ public class CartItem
     @Column(name = "quantity")
     private int quantity = 1;
 
+    // ============================================================
+    // NEW: Product field (for frontend display)
+    // @Transient means this is NOT stored in the database
+    // ============================================================
+    @Transient
+    private Product product;
+
+    // ============================================================
+    // GETTERS AND SETTERS
+    // ============================================================
+
     public int getCartItemId()
     {
         return cartItemId;
@@ -58,5 +69,18 @@ public class CartItem
     public void setQuantity(int quantity)
     {
         this.quantity = quantity;
+    }
+
+    // ============================================================
+    // NEW: Product getter and setter
+    // ============================================================
+    public Product getProduct()
+    {
+        return product;
+    }
+
+    public void setProduct(Product product)
+    {
+        this.product = product;
     }
 }
